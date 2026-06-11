@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra Viva — Agropecuária em Equilíbrio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --terra: #2D4A1E;
+    --musgo: #3D6B2C;
+    --folha: #5A8A3A;
+    --areia: #EDE8DC;
+    --bege: #F7F4ED;
+    --ocre: #B5813A;
+    --solo: #7A5C3A;
+    --branco: #FDFCF8;
+    --cinza: #8C8880;
+    --escuro: #1A2910;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bege);
+    color: var(--escuro);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: var(--bege);
+    border-bottom: 1px solid rgba(45,74,30,0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--terra);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span {
+    color: var(--ocre);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terra);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--terra);
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: var(--musgo);
+    opacity: 0.4;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocre);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--branco);
+    margin-bottom: 32px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: #A8C87A;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(253,252,248,0.75);
+    max-width: 380px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--ocre);
+    color: var(--branco);
+    padding: 14px 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover {
+    background: var(--solo);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    background: var(--areia);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 60px 60px 60px;
+    position: relative;
+  }
+
+  .hero-illustration {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-illustration svg {
+    width: 90%;
+    height: 90%;
+    opacity: 0.18;
+  }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-stat {
+    background: var(--branco);
+    padding: 28px 24px;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--terra);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .hero-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    line-height: 1.4;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--folha);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--branco);
+    padding: 0 60px;
+  }
+
+  .ticker-inner span::before {
+    content: '✦';
+    margin-right: 20px;
+    opacity: 0.6;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 80px; }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocre);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--terra);
+    margin-bottom: 24px;
+  }
+
+  /* ── PILARES ── */
+  #pilares {
+    background: var(--branco);
+  }
+
+  .pilares-header {
+    max-width: 620px;
+    margin-bottom: 70px;
+  }
+
+  .pilares-header p {
+    font-size: 1.05rem;
+    color: var(--cinza);
+    line-height: 1.8;
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pilar-card {
+    background: var(--bege);
+    padding: 48px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .pilar-card:hover { background: var(--areia); }
+
+  .pilar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--terra);
+    opacity: 0.08;
+    position: absolute;
+    top: 16px; right: 24px;
+    line-height: 1;
+  }
+
+  .pilar-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--terra);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 1.4rem;
+  }
+
+  .pilar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--terra);
+    margin-bottom: 16px;
+  }
+
+  .pilar-desc {
+    font-size: 0.95rem;
+    color: #5A5750;
+    line-height: 1.75;
+  }
+
+  /* ── DADOS ── */
+  #dados {
+    background: var(--terra);
+    color: var(--branco);
+  }
+
+  #dados .section-title { color: var(--branco); }
+  #dados .section-eyebrow { color: #A8C87A; }
+
+  .dados-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .dados-intro {
+    font-size: 1.05rem;
+    color: rgba(253,252,248,0.75);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bar-item {}
+
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .bar-label span:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(253,252,248,0.7);
+  }
+
+  .bar-label span:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #A8C87A;
+  }
+
+  .bar-track {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #A8C87A, var(--ocre));
+    transform-origin: left;
+    animation: barGrow 1.5s ease-out forwards;
+    transform: scaleX(0);
+  }
+
+  @keyframes barGrow {
+    to { transform: scaleX(1); }
+  }
+
+  .dados-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .fact-box {
+    background: rgba(255,255,255,0.06);
+    padding: 36px 28px;
+    border-left: 3px solid var(--ocre);
+  }
+
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #A8C87A;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .fact-text {
+    font-size: 0.88rem;
+    color: rgba(253,252,248,0.65);
+    line-height: 1.6;
+  }
+
+  /* ── PRÁTICAS ── */
+  #praticas {
+    background: var(--areia);
+  }
+
+  .praticas-intro {
+    max-width: 560px;
+    margin-bottom: 70px;
+  }
+
+  .praticas-intro p {
+    font-size: 1.05rem;
+    color: #5A5750;
+    line-height: 1.8;
+  }
+
+  .praticas-lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .pratica-item {
+    background: var(--branco);
+    padding: 44px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+    transition: background 0.3s;
+  }
+
+  .pratica-item:hover { background: #EEEADF; }
+
+  .pratica-idx {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--terra);
+    opacity: 0.2;
+    line-height: 1;
+    margin-top: -8px;
+  }
+
+  .pratica-content {}
+
+  .pratica-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--terra);
+    margin-bottom: 12px;
+  }
+
+  .pratica-desc {
+    font-size: 0.92rem;
+    color: #6A6560;
+    line-height: 1.7;
+  }
+
+  .pratica-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ocre);
+    border: 1px solid var(--ocre);
+    padding: 4px 10px;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--ocre);
+    padding: 100px 120px;
+    text-align: center;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--branco);
+    line-height: 1.4;
+    max-width: 860px;
+    margin: 0 auto 32px;
+  }
+
+  .quote-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(253,252,248,0.7);
+  }
+
+  /* ── SOBRE ── */
+  #sobre {
+    background: var(--branco);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .sobre-visual {
+    background: var(--musgo);
+    padding: 100px 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sobre-badge {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: var(--terra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .badge-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(253,252,248,0.5);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .badge-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .badge-school {
+    font-size: 0.78rem;
+    color: rgba(253,252,248,0.6);
+    line-height: 1.5;
+  }
+
+  .sobre-text {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .sobre-text p {
+    font-size: 1rem;
+    color: #5A5750;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .sobre-text p:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--escuro);
+    padding: 60px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--branco);
+  }
+
+  .footer-logo span {
+    color: var(--ocre);
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(253,252,248,0.35);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 28px; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 32px; }
+    .hero-right { padding: 40px 28px; }
+    .hero-stat-grid { grid-template-columns: 1fr 1fr; }
+
+    section { padding: 70px 28px; }
+
+    .pilares-grid { grid-template-columns: 1fr; gap: 2px; }
+    .dados-layout { grid-template-columns: 1fr; gap: 40px; }
+    .dados-facts { grid-template-columns: 1fr 1fr; }
+    .praticas-lista { grid-template-columns: 1fr; }
+
+    .quote-section { padding: 70px 32px; }
+
+    #sobre { grid-template-columns: 1fr; }
+    .sobre-visual { padding: 70px 32px; }
+    .sobre-text { padding: 60px 32px; }
+
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 50px 28px; }
+    .footer-copy { text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill { animation: none; transform: scaleX(1); }
+    .ticker-inner { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Terra<span>Viva</span></div>
+  <ul class="nav-links">
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#dados">Dados</a></li>
+    <li><a href="#praticas">Práticas</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Agropecuária & Meio Ambiente</p>
+    <h1 class="hero-title">Produzir<br>sem <em>destruir.</em></h1>
+    <p class="hero-desc">O campo brasileiro tem o potencial de ser a maior vitrine de agricultura sustentável do mundo — desde que escolhamos cultivar com consciência, respeito e ciência.</p>
+    <a href="#pilares" class="hero-cta">Explorar o projeto</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2D4A1E" stroke-width="1.5">
+        <circle cx="200" cy="200" r="150"/>
+        <circle cx="200" cy="200" r="100"/>
+        <circle cx="200" cy="200" r="50"/>
+        <line x1="200" y1="50" x2="200" y2="350"/>
+        <line x1="50" y1="200" x2="350" y2="200"/>
+        <line x1="94" y1="94" x2="306" y2="306"/>
+        <line x1="306" y1="94" x2="94" y2="306"/>
+        <ellipse cx="200" cy="200" rx="150" ry="60" transform="rotate(30 200 200)"/>
+        <ellipse cx="200" cy="200" rx="150" ry="60" transform="rotate(90 200 200)"/>
+      </svg>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">73%</div>
+        <div class="hero-stat-label">do território brasileiro é ocupado pela agropecuária</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2°</div>
+        <div class="hero-stat-label">maior exportador agrícola do mundo</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">65M</div>
+        <div class="hero-stat-label">hectares de área degradada passíveis de recuperação</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">+30%</div>
+        <div class="hero-stat-label">de ganho produtivo em sistemas integrados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Agricultura Regenerativa</span>
+    <span>Bioma Cerrado</span>
+    <span>Reflorestamento Produtivo</span>
+    <span>Crédito de Carbono</span>
+    <span>Integração Lavoura-Pecuária-Floresta</span>
+    <span>Manejo Sustentável</span>
+    <span>Agrofloresta</span>
+    <span>Conservação de Nascentes</span>
+    <span>Agricultura Regenerativa</span>
+    <span>Bioma Cerrado</span>
+    <span>Reflorestamento Produtivo</span>
+    <span>Crédito de Carbono</span>
+    <span>Integração Lavoura-Pecuária-Floresta</span>
+    <span>Manejo Sustentável</span>
+    <span>Agrofloresta</span>
+    <span>Conservação de Nascentes</span>
+  </div>
+</div>
+
+<!-- PILARES -->
+<section id="pilares">
+  <div class="pilares-header">
+    <p class="section-eyebrow">Fundamentos do projeto</p>
+    <h2 class="section-title">Os três pilares do equilíbrio</h2>
+    <p>A sustentabilidade no campo não é um obstáculo à produção — é a condição para que ela continue existindo. Terra Viva investiga como esses três eixos se interligam na prática brasileira.</p>
+  </div>
+  <div class="pilares-grid">
+    <div class="pilar-card">
+      <div class="pilar-num">I</div>
+      <div class="pilar-icon">🌱</div>
+      <div class="pilar-name">Solo Vivo</div>
+      <p class="pilar-desc">O solo é o principal recurso não renovável da agricultura. Práticas de plantio direto, cobertura vegetal e rotação de culturas preservam a biota do solo, reduzem a erosão e aumentam a retenção de água. Um hectare de solo saudável pode reter até 3.000 litros d'água a mais por chuva do que um solo degradado.</p>
+    </div>
+    <div class="pilar-card">
+      <div class="pilar-num">II</div>
+      <div class="pilar-icon">💧</div>
+      <div class="pilar-name">Água e Nascentes</div>
+      <p class="pilar-desc">O Brasil detém 12% da água doce superficial do planeta, mas a pressão do agronegócio tradicional sobre nascentes e rios é crescente. A recuperação de matas ciliares, o manejo de irrigação por gotejamento e a criação de corredores ecológicos são essenciais para garantir disponibilidade hídrica a longo prazo.</p>
+    </div>
+    <div class="pilar-card">
+      <div class="pilar-num">III</div>
+      <div class="pilar-icon">🌳</div>
+      <div class="pilar-name">Biodiversidade Produtiva</div>
+      <p class="pilar-desc">Sistemas diversificados produzem mais e resistem melhor a pragas e eventos climáticos extremos. A agrofloresta, por exemplo, combina culturas alimentares com espécies nativas, gerando renda, sequestro de carbono e abrigo para polinizadores — responsáveis por 1 em cada 3 garfadas que comemos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS -->
+<section id="dados">
+  <p class="section-eyebrow">Panorama nacional</p>
+  <h2 class="section-title">O Brasil em números</h2>
+
+  <div class="dados-layout">
+    <div>
+      <p class="dados-intro">O agronegócio representa cerca de 27% do PIB brasileiro e emprega mais de 18 milhões de pessoas. Sua escala exige que a sustentabilidade seja estrutural — não opcional. Veja como o país se posiciona nos principais indicadores:</p>
+
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label">
+            <span>Área com alguma cobertura vegetal nativa</span>
+            <span>58%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label">
+            <span>Propriedades com reserva legal regularizada</span>
+            <span>44%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label">
+            <span>Irrigação com tecnologia de eficiência hídrica</span>
+            <span>31%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:31%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label">
+            <span>Agricultores adotando práticas regenerativas</span>
+            <span>19%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label">
+            <span>Redução de desmatamento na última década</span>
+            <span>67%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dados-facts">
+      <div class="fact-box">
+        <div class="fact-num">5,5bi</div>
+        <div class="fact-text">toneladas de CO₂ podem ser sequestradas ao restaurar 65 milhões de hectares degradados</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-num">R$89bi</div>
+        <div class="fact-text">é o valor estimado do mercado de carbono agrícola brasileiro até 2030</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-num">420 mil</div>
+        <div class="fact-text">famílias vivem da agricultura familiar em sistemas agroecológicos no Brasil</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-num">3x</div>
+        <div class="fact-text">mais biodiversidade em sistemas integrados lavoura-pecuária-floresta vs. monocultura</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÁTICAS -->
+<section id="praticas">
+  <div class="praticas-intro">
+    <p class="section-eyebrow">O que já funciona</p>
+    <h2 class="section-title">Práticas que provam ser possível</h2>
+    <p>A ciência e o campo já demonstraram que é possível produzir mais e melhor enquanto se restaura o meio ambiente. Estas são as principais práticas com impacto comprovado no Brasil.</p>
+  </div>
+
+  <div class="praticas-lista">
+    <div class="pratica-item">
+      <div class="pratica-idx">1</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Plantio Direto na Palha</div>
+        <p class="pratica-desc">Técnica que preserva a cobertura vegetal sobre o solo, reduzindo a erosão em até 90%, aumentando a matéria orgânica e diminuindo o uso de combustível nas operações. O Brasil é referência mundial na técnica, com mais de 32 milhões de hectares cultivados dessa forma.</p>
+        <span class="pratica-tag">Solo & Clima</span>
+      </div>
+    </div>
+
+    <div class="pratica-item">
+      <div class="pratica-idx">2</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Sistema ILPF</div>
+        <p class="pratica-desc">A Integração Lavoura-Pecuária-Floresta combina três atividades no mesmo espaço em diferentes épocas do ano. Aumenta a produtividade por hectare, reduz a emissão de metano pelo gado, e ainda fornece madeira ou frutas como produto adicional sem desmatar novas áreas.</p>
+        <span class="pratica-tag">Produtividade</span>
+      </div>
+    </div>
+
+    <div class="pratica-item">
+      <div class="pratica-idx">3</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Agrofloresta Successional</div>
+        <p class="pratica-desc">Desenvolvida por Ernst Götsch no Brasil, imita a sucessão natural da floresta para produzir alimentos. Planta-se em camadas — árvores altas, frutíferas médias e culturas rasteiras — criando um ecossistema produtivo que não precisa de agrotóxicos ou adubos químicos após estabelecido.</p>
+        <span class="pratica-tag">Biodiversidade</span>
+      </div>
+    </div>
+
+    <div class="pratica-item">
+      <div class="pratica-idx">4</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Bioinsumos e Controle Biológico</div>
+        <p class="pratica-desc">Substituição de agrotóxicos sintéticos por microrganismos benéficos, fungos controladores de pragas e feromônios. O Brasil é o maior mercado mundial de controle biológico, com crescimento de 25% ao ano. Reduz custos de produção e elimina resíduos químicos nos alimentos.</p>
+        <span class="pratica-tag">Inovação</span>
+      </div>
+    </div>
+
+    <div class="pratica-item">
+      <div class="pratica-idx">5</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Recuperação de Matas Ciliares</div>
+        <p class="pratica-desc">A vegetação às margens dos rios filtra agroquímicos, estabiliza margens e recarrega lençóis freáticos. O Código Florestal de 2012 exige a recomposição dessas áreas, e iniciativas como o Programa Produtor de Água remuneram agricultores pela conservação dos recursos hídricos.</p>
+        <span class="pratica-tag">Água</span>
+      </div>
+    </div>
+
+    <div class="pratica-item">
+      <div class="pratica-idx">6</div>
+      <div class="pratica-content">
+        <div class="pratica-title">Agricultura de Precisão</div>
+        <p class="pratica-desc">O uso de drones, sensoriamento remoto, IA e georreferenciamento permite aplicar insumos exatamente onde e quando são necessários. Isso reduz o desperdício de água em até 50%, de fertilizantes em até 40% e de defensivos em até 35%, sem perda de produtividade.</p>
+        <span class="pratica-tag">Tecnologia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text">"A natureza não é um obstáculo à produção — ela é a infraestrutura sobre a qual toda produção depende."</p>
+  <p class="quote-source">Princípio da Agricultura Regenerativa</p>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual">
+    <div class="sobre-badge">
+      <div class="badge-year">2026</div>
+      <div class="badge-name">Raphaella Santos</div>
+      <div class="badge-school">Colégio Helena Viana Sundin<br>Projeto Educacional</div>
+    </div>
+  </div>
+  <div class="sobre-text">
+    <p class="section-eyebrow">Sobre o projeto</p>
+    <h2 class="section-title">Por que Terra Viva?</h2>
+    <p>Terra Viva nasceu de uma pergunta simples: é possível alimentar o mundo sem destruir o planeta? A resposta, descobrimos, é sim — mas exige que a gente entenda que a terra não é apenas um recurso a ser explorado, mas um sistema vivo que precisa ser cuidado.</p>
+    <p>Este projeto reúne dados, práticas e conceitos para mostrar que sustentabilidade e produtividade não são opostos. São complementares. O Brasil, com sua biodiversidade única e extensão agrícola, tem condições de ser o maior exemplo global de que é possível fazer diferente.</p>
+    <p>Desenvolvido com pesquisa em fontes científicas, relatórios da Embrapa, IBGE e dados do Ministério da Agricultura, este site é uma contribuição para que mais pessoas — especialmente jovens — compreendam que o futuro do campo é também o futuro do planeta.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Terra<span>Viva</span></div>
+  <div class="footer-copy">
+    Projeto educacional — 2026<br>
+    Raphaella Santos · Colégio Helena Viana Sundin
+  </div>
+</footer>
+
+<script>
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = 'barGrow 1.5s ease-out forwards';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const dadosSection = document.querySelector('#dados');
+  if (dadosSection) observer.observe(dadosSection);
+</script>
+</body>
+</html>
